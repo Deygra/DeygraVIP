@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grupo VIP Deygra – Consultora Constance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --rose:      #d4899a;
+      --rose-dark: #b06070;
+      --gold:      #c9a85c;
+      --gold-lt:   #e8d5a3;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: #110b09;
+      color: #fff;
+      min-height: 100svh;
+      overflow-x: hidden;
+    }
+
+    /* ── FUNDO ──────────────────── */
+    .bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%,  rgba(212,137,154,.18) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 85% 80%,  rgba(201,168,92,.12)  0%, transparent 60%),
+        #110b09;
+      transition: transform .1s ease-out;
+    }
+
+    /* ── WRAPPER ────────────────── */
+    .page {
+      position: relative;
+      z-index: 1;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      text-align: center;
+    }
+
+    /* ── ORNAMENTO ──────────────── */
+    .ornament {
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp .9s .1s forwards;
+    }
+
+    /* ── TAG ────────────────────── */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      border: 1px solid rgba(201,168,92,.35);
+      color: var(--gold-lt);
+      font-size: .7rem;
+      font-weight: 500;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      padding: .45rem 1.4rem;
+      border-radius: 99px;
+      margin-bottom: 2rem;
+      background: rgba(201,168,92,.06);
+      opacity: 0;
+      animation: fadeUp .9s .2s forwards;
+    }
+
+    .tag-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .4; transform: scale(1.5); }
+    }
+
+    /* ── MARCA ──────────────────── */
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 300;
+      letter-spacing: .08em;
+      line-height: 1;
+      color: #fff;
+      opacity: 0;
+      animation: fadeUp .9s .3s forwards;
+    }
+
+    .brand em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    /* ── LINHA DOURADA ──────────── */
+    .gold-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin: 1.8rem auto;
+      width: min(360px, 80%);
+      opacity: 0;
+      animation: fadeUp .9s .4s forwards;
+    }
+
+    .gold-line::before,
+    .gold-line::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+    }
+
+    .gold-line::before { background: linear-gradient(90deg, transparent, var(--gold)); }
+    .gold-line::after  { background: linear-gradient(90deg, var(--gold), transparent); }
+
+    .gold-line span { color: var(--gold); font-size: .9rem; }
+
+    /* ── HEADLINE ───────────────── */
+    .headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.8rem, 5vw, 2.9rem);
+      font-weight: 300;
+      line-height: 1.25;
+      color: rgba(255,255,255,.92);
+      max-width: 540px;
+      margin: 0 auto 1.2rem;
+      opacity: 0;
+      animation: fadeUp .9s .5s forwards;
+    }
+
+    .headline em {
+      font-style: italic;
+      color: var(--rose);
+    }
+
+    /* ── SUBTÍTULO ──────────────── */
+    .sub {
+      font-size: .98rem;
+      font-weight: 300;
+      color: rgba(255,255,255,.42);
+      max-width: 390px;
+      margin: 0 auto 2.8rem;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeUp .9s .6s forwards;
+    }
+
+    .sub strong {
+      color: rgba(255,255,255,.72);
+      font-weight: 400;
+    }
+
+    /* ── BOTÃO ──────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .75rem;
+      background: linear-gradient(135deg, var(--rose-dark) 0%, #8f4558 100%);
+      color: #fff;
+      font-family: 'Jost', sans-serif;
+      font-size: .95rem;
+      font-weight: 500;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      padding: 1.05rem 2.6rem;
+      border-radius: 99px;
+      cursor: pointer;
+      box-shadow: 0 8px 40px rgba(176,96,112,.38);
+      transition: transform .3s ease, box-shadow .3s ease;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      opacity: 0;
+      animation: fadeUp .9s .72s forwards;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,.12) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 50px rgba(176,96,112,.52); }
+    .btn:hover::before { opacity: 1; }
+    .btn:active { transform: translateY(-1px); }
+
+    /* ── PERKS ──────────────────── */
+    .perks {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 3.4rem;
+      opacity: 0;
+      animation: fadeUp .9s .88s forwards;
+    }
+
+    .perk {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .perk-icon {
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,168,92,.22);
+      background: rgba(201,168,92,.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      transition: border-color .3s, background .3s;
+    }
+
+    .perk:hover .perk-icon {
+      border-color: rgba(201,168,92,.5);
+      background: rgba(201,168,92,.13);
+    }
+
+    .perk-label {
+      font-size: .68rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.35);
+    }
+
+    /* ── RODAPÉ ─────────────────── */
+    .footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: .72rem;
+      color: rgba(255,255,255,.18);
+      letter-spacing: .08em;
+    }
+
+    /* ── DECORAÇÃO LATERAL ──────── */
+    .deco {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: .055;
+      pointer-events: none;
+    }
+    .deco-l { left: -50px; }
+    .deco-r { right: -50px; transform: translateY(-50%) scaleX(-1); }
+
+    /* ── KEYFRAMES ──────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 500px) {
+      .perks { gap: 1.2rem; }
+      .deco { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="bg" id="bg"></div>
+
+<!-- Decoração lateral esquerda -->
+<svg class="deco deco-l" width="180" height="600" viewBox="0 0 180 600" fill="none">
+  <path d="M150 0 Q180 150 165 300 Q150 450 180 600" stroke="#c9a85c" stroke-width="1"/>
+  <path d="M110 0 Q145 150 128 300 Q110 450 145 600" stroke="#c9a85c" stroke-width=".5"/>
+  <circle cx="158" cy="300" r="3.5" fill="#c9a85c"/>
+</svg>
+
+<!-- Decoração lateral direita -->
+<svg class="deco deco-r" width="180" height="600" viewBox="0 0 180 600" fill="none">
+  <path d="M150 0 Q180 150 165 300 Q150 450 180 600" stroke="#c9a85c" stroke-width="1"/>
+  <path d="M110 0 Q145 150 128 300 Q110 450 145 600" stroke="#c9a85c" stroke-width=".5"/>
+  <circle cx="158" cy="300" r="3.5" fill="#c9a85c"/>
+</svg>
+
+<main class="page">
+
+  <!-- Ornamento -->
+  <div class="ornament">
+    <svg width="56" height="38" viewBox="0 0 56 38" fill="none">
+      <path d="M28 2 L31 12 L28 10 L25 12 Z" fill="#c9a85c" opacity=".7"/>
+      <line x1="0"  y1="19" x2="22" y2="19" stroke="#c9a85c" stroke-width=".8" opacity=".35"/>
+      <line x1="34" y1="19" x2="56" y2="19" stroke="#c9a85c" stroke-width=".8" opacity=".35"/>
+      <circle cx="28" cy="19" r="3.5" stroke="#c9a85c" stroke-width=".8" fill="none"/>
+      <path d="M28 36 L31 26 L28 28 L25 26 Z" fill="#c9a85c" opacity=".7"/>
+    </svg>
+  </div>
+
+  <!-- Tag -->
+  <span class="tag">
+    <span class="tag-dot"></span>
+    Convite Exclusivo
+  </span>
+
+  <!-- Nome -->
+  <h1 class="brand">Constance<em>.</em></h1>
+
+  <!-- Separador -->
+  <div class="gold-line"><span>✦</span></div>
+
+  <!-- Headline -->
+  <h2 class="headline">
+    No <em>Grupo VIP Deygra</em><br>
+    Consultora Constance<br>
+    você encontra praticidade<br>e quem ama moda de verdade
+  </h2>
+
+  <!-- Sub -->
+  <p class="sub">
+    Um espaço pensado para mulheres que valorizam estilo,<br>
+    <strong>sem perder tempo nem oportunidade.</strong>
+  </p>
+
+  <!-- Botão -->
+  <a href="https://chat.whatsapp.com/ByDgxvEtUp0FCl3siKzNP8?mode=gi_t" class="btn">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+      <path d="M12 0C5.373 0 0 5.373 0 12c0 2.025.504 3.935 1.395 5.61L0 24l6.545-1.376A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.848 0-3.585-.487-5.095-1.34l-.362-.214-3.88.816.826-3.788-.233-.377A9.965 9.965 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/>
+    </svg>
+    Quero Entrar no Grupo
+  </a>
+
+  <!-- Perks -->
+  <div class="perks">
+    <div class="perk">
+      <div class="perk-icon">👠</div>
+      <span class="perk-label">Lançamentos</span>
+    </div>
+    <div class="perk">
+      <div class="perk-icon">👜</div>
+      <span class="perk-label">Novidades</span>
+    </div>
+    <div class="perk">
+      <div class="perk-icon">✨</div>
+      <span class="perk-label">Exclusividade</span>
+    </div>
+    <div class="perk">
+      <div class="perk-icon">💌</div>
+      <span class="perk-label">Conteúdo VIP</span>
+    </div>
+  </div>
+
+</main>
+
+<footer class="footer">Grupo VIP Deygra · Consultora Constance</footer>
+
+<script>
+  // Parallax suave no fundo
+  const bg = document.getElementById('bg');
+  document.addEventListener('mousemove', e => {
+    const x = (e.clientX / window.innerWidth  - .5) * 18;
+    const y = (e.clientY / window.innerHeight - .5) * 12;
+    bg.style.transform = `translate(${x * .3}px, ${y * .3}px) scale(1.03)`;
+  });
+</script>
+
+</body>
+</html>
